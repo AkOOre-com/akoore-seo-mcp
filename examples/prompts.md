@@ -34,6 +34,14 @@ them from the question.
 
 - *When people ask AI assistants about my market, is example.com cited? Who is cited instead?*
 
+## Your websites (account token)
+
+- *Which websites do I have in AkOOre, and which ones still need their setup finished?*
+- *Add example.org to my AkOOre account, market France, reports in French. Show me the price
+  first.*
+- *Remove old-shop.com from my account.* (the assistant shows what would be deleted and waits
+  for your confirmation)
+
 ## Raw data
 
 - *List example.com's backlinks with a rank above 200 that are dofollow.*

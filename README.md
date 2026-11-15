@@ -15,9 +15,14 @@ adds AkOOre to the assistants on your computer. The AkOOre service itself runs a
 
 ## 1. Get your token
 
-1. Sign in to [akoore.com](https://akoore.com) and open your website.
-2. Open **Access** → card **"MCP access"** → **Turn MCP access on**.
-3. Copy the token. It opens that one website, read-only. Treat it like a password.
+Two kinds, both on [akoore.com](https://akoore.com):
+
+- **All your websites**: **Your settings** → card **"Connect your AI assistant"** → **Turn it
+  on**. The assistant can also add and remove your websites (after a preview).
+- **One website, read-only**: open the website → **Access** → card **"MCP access"** → **Turn
+  MCP access on**. Good for handing one site to an agency.
+
+Treat a token like a password.
 
 See [docs/getting-started.md](docs/getting-started.md) for the details (one token per
 website, rotating a token, several websites).
@@ -55,12 +60,16 @@ Every AkOOre tool takes a `website` argument, so name your site in the question:
 
 More questions to try: [examples/prompts.md](examples/prompts.md).
 
+To make your assistant work like an SEO consultant with AkOOre, paste the instructions block of
+[docs/seo-playbooks.md](docs/seo-playbooks.md) into its standing instructions; the same page
+lists, for each SEO job, which tools to call and in which order.
+
 ## What your assistant can read
 
 Your reports and their history, every section and recommendation; your pages, keywords,
 competitors and links; your connected Google data (Search Console, Analytics, Google Ads);
-and every table AkOOre stores for your website. The full list:
-[docs/tools.md](docs/tools.md).
+and every table AkOOre stores for your website. With an account token it can also list, add
+and remove your websites. The full list: [docs/tools.md](docs/tools.md).
 
 ## Build with it
 
@@ -75,9 +84,9 @@ Call AkOOre from your own code through the model APIs:
 
 ## Security
 
-Read [docs/security.md](docs/security.md). In short: a token opens one website (or, for an
-account token, the websites of one account), it is read-only, and turning MCP access off —
-or on again — replaces it at once.
+Read [docs/security.md](docs/security.md). In short: a website token opens one website,
+read-only; an account token opens the websites of one account and can add or remove them,
+always after a preview. Issuing a new token or turning access off cuts the old one at once.
 
 ## Help
 

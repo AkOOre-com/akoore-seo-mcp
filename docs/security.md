@@ -7,8 +7,10 @@
   argument.
 - An **account token** opens the websites your account can open — your own, and the ones you
   were invited to.
-- Both are **read-only** today. Nothing an assistant does over MCP changes your website,
-  your reports or your Google accounts.
+- A website token is **read-only**. An account token reads too, and can also **add or remove
+  websites** of the account (`manage_websites`): each change is previewed first and applied
+  only on a second call, and removing needs an explicit confirmation. Nothing an assistant
+  does over MCP changes your reports or your Google accounts.
 
 ## Keep it secret
 
@@ -23,10 +25,13 @@ A token is a password for your website's data.
 
 ## Rotate or revoke
 
-On the website's **Access** page:
+A website token, on the website's **Access** page:
 
 - **Turn MCP access on** again issues a new token; the old one stops working at once.
 - **Turn MCP access off** cuts every assistant using the token immediately.
+
+An account token, on **Your settings**, card "Connect your AI assistant": **Issue a new
+token** or **Turn it off**, with the same effect.
 
 Then run the installer again with the new token (`npx github:AkOOre-com/akoore-seo-mcp
 --rotate`), or `uninstall` to remove AkOOre from your assistants.

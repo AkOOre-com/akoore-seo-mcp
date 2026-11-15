@@ -36,9 +36,17 @@ Rules worth knowing:
 
 ### An account token — all your websites
 
-If you manage several websites, an account token opens every website your account can open,
-with one connection instead of one per site. Ask contact@akoore.com for one today; issuing
-it yourself from your account settings is on the way.
+An account token opens every website your account can open — your own and the ones you were
+invited to — with one connection instead of one per site. It also lets the assistant list,
+add and remove your websites (`manage_websites`).
+
+1. Sign in to [akoore.com](https://akoore.com) and open **Your settings** (the account menu,
+   top right).
+2. In the card **"Connect your AI assistant"**, click **Turn it on and get a token**.
+3. Copy the token. It starts with `akoore_account_`.
+
+**Issue a new token** replaces it (the old one stops working at once); **Turn it off** cuts
+every assistant using it.
 
 ## The `website` argument
 
@@ -81,3 +89,4 @@ turned off (or on again, which replaced it).
 - Add AkOOre to your assistant: run the [installer](../README.md#2-install), or follow
   [clients.md](clients.md).
 - See what you can ask: [tools.md](tools.md), [../examples/prompts.md](../examples/prompts.md).
+- Teach your assistant the method: [seo-playbooks.md](seo-playbooks.md).

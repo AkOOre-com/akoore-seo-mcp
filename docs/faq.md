@@ -27,13 +27,15 @@ others are not.
 
 ### Can the assistant change my website or my ads?
 
-Not over MCP: every tool reads. Campaign changes are made in the AkBot chat on akoore.com,
-where each one is previewed and confirmed.
+Your ads: no — campaign changes are made in the AkBot chat on akoore.com, where each one is
+previewed and confirmed. Your websites: with an account token, the assistant can add or remove
+websites of your account (`manage_websites`), after showing you a preview and only when you
+agree. Everything else reads.
 
 ### I manage many websites.
 
-Ask for an account token (contact@akoore.com): one connection for all the websites of your
-account, the `website` argument choosing the site.
+Use an account token (Your settings > "Connect your AI assistant"): one connection for all
+the websites of your account, the `website` argument choosing the site.
 
 ### Does the Gemini app support it?
 
