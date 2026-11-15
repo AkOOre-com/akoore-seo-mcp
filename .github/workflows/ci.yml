@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    name: Installer (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node bin/akoore-seo-mcp.js --help
+      - name: Dry run changes nothing and succeeds
+        run: node bin/akoore-seo-mcp.js --token 00000000000000000000000000000000 --client codex,gemini,cursor,vscode --dry-run --no-check
+
+  examples-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python examples compile
+        run: python -m py_compile examples/*/*.py
+      - name: Shell examples pass shellcheck
+        run: shellcheck examples/curl/*.sh
+      - name: Every relative link in the docs points at a file
+        run: |
+          status=0
+          for file in $(git ls-files '*.md'); do
+            dir=$(dirname "$file")
+            for link in $(grep -oE '\]\([^)#]+' "$file" | sed 's/^](//' | grep -v -E '^(https?|mailto):'); do
+              [ -e "$dir/$link" ] || { echo "$file: broken link $link"; status=1; }
+            done
+          done
+          exit $status
+      - name: No data supplier is named
+        run: |
+          if git grep -n -i -E 'dataforseo|bright ?data|scrapingdog|serpapi' -- . ':!.github/workflows/ci.yml'; then
+            echo "Customer-facing text names AkOOre's data suppliers."; exit 1
+          fi

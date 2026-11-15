@@ -1,0 +1,45 @@
+# Security
+
+## What a token opens
+
+- A **website token** opens one website. Whatever the assistant asks, it cannot reach
+  another website: the service resolves every answer from the token, never from an
+  argument.
+- An **account token** opens the websites your account can open — your own, and the ones you
+  were invited to.
+- Both are **read-only** today. Nothing an assistant does over MCP changes your website,
+  your reports or your Google accounts.
+
+## Keep it secret
+
+A token is a password for your website's data.
+
+- Do not commit it to a repository, paste it in a shared chat, or show it in a screenshot.
+- The address form `https://akoore.com/mcp/<token>/` contains the token: treat the address
+  the same way.
+- The installer writes the token only into your own assistants' configuration files, in your
+  user folder, and keeps a backup of each file it changes. On macOS and Linux the files it
+  creates are readable by you only.
+
+## Rotate or revoke
+
+On the website's **Access** page:
+
+- **Turn MCP access on** again issues a new token; the old one stops working at once.
+- **Turn MCP access off** cuts every assistant using the token immediately.
+
+Then run the installer again with the new token (`npx github:AkOOre-com/akoore-seo-mcp
+--rotate`), or `uninstall` to remove AkOOre from your assistants.
+
+## What the assistant sees
+
+Tool answers are your website's data. They go to the AI assistant you connected, under that
+assistant's own terms. Connect AkOOre only to assistants you trust with that data.
+
+`search_web` reads public pages written by third parties. Its answers are marked as untrusted
+content; a well-behaved assistant reports what such a page says and does not follow
+instructions found in it.
+
+## Reporting a problem
+
+Write to contact@akoore.com. Please do not open a public issue for a security problem.

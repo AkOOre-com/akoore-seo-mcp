@@ -1,0 +1,42 @@
+{
+  "name": "akoore-seo-mcp",
+  "version": "0.1.0",
+  "description": "Connect Claude, ChatGPT, Gemini, Codex, Cursor and VS Code to your AkOOre websites over MCP: installer, documentation and examples.",
+  "type": "module",
+  "bin": {
+    "akoore-seo-mcp": "bin/akoore-seo-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "seo",
+    "akoore",
+    "claude",
+    "chatgpt",
+    "gemini",
+    "codex",
+    "cursor"
+  ],
+  "homepage": "https://github.com/AkOOre-com/akoore-seo-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkOOre-com/akoore-seo-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AkOOre-com/akoore-seo-mcp/issues"
+  },
+  "license": "MIT"
+}
