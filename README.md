@@ -85,8 +85,9 @@ Call AkOOre from your own code through the model APIs:
 ## Security
 
 Read [docs/security.md](docs/security.md). In short: a website token opens one website,
-read-only; an account token opens the websites of one account and can add or remove them,
-always after a preview. Issuing a new token or turning access off cuts the old one at once.
+read-only; an account token opens the websites of one account, can add or remove them,
+record your decisions on their work lists and start paid analyses, the priced ones always
+after a preview. Issuing a new token or turning access off cuts the old one at once.
 
 ## Help
 

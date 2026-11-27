@@ -20,6 +20,7 @@ is linked.
 - [Paid search](#paid-search): `google_ads_account_report`, `get_ads_money_leaks`, `get_ads_launch_plan`, `get_ad_copy_guidance`, `get_competitor_ad_intel`
 - [All stored data](#all-stored-data): `get_website_data`, `get_data_table`
 - [Beyond the website](#beyond-the-website): `search_web`, `search_sections_semantically`
+- [Acting on a website](#acting-on-a-website): `manage_work_items`, `run_analysis`
 - [Your websites](#your-websites): `manage_websites`
 
 ---
@@ -51,7 +52,8 @@ JSON-RPC error `-32602`.
 nothing is recomputed. Quote figures as returned.
 
 **Sizes.** Lists take `limit` (usually default 20, max 50; `get_website_data` max 100) and
-say `total_count` when cut. One answer is capped at 25,000 characters.
+say `total_count` when cut; `get_website_data` pages with `offset`. One answer is capped at
+25,000 characters.
 
 **Ready-to-paste code** (`diagnose_page`, some report advice) is meant to be handed to the
 user unchanged.
@@ -71,6 +73,8 @@ first tool for "what does my report say".
 | `section` | One section key, from the report's overview. Omit for the overview. |
 | `date` | History: `'all'` lists the dated snapshots with their headline figures; `'YYYY-MM-DD'` opens one day, per section and per check. |
 | `limit` | With `date='all'`: how many dates. |
+| `row` | For a report that is one row of a list: `report='content_brief'` with the brief's id, `report='fight'` with the lost search. |
+| `format` | An export as text, for a file you write: `report='backlink_reclamation'` with `csv`, `nginx`, `htaccess` (the 301 redirect map) or `list`; `report='results'` with `letter`. |
 
 `report` alone returns the **overview** — score or verdict, every section with its own score
 and weakest points, the top of the action plan — which answers most questions in one call.
@@ -98,6 +102,23 @@ and weakest points, the top of the action plan — which answers most questions 
 | `ga4_audit` | Sales and revenue as Google Analytics records them, 12 months | `health`, `ads_conversions`, `channel_value`, `country_value`, `devices`, `new_returning`, `url_patterns`, `segments`, `products`, `categories`, `funnel`, `tare`, `conclusion` |
 | `merchant_feed` | Product ads: Merchant Center, the feed, Shopping | `readiness`, `feed_health`, `product_tiers`, `titles`, `shopping_results`, `prices_and_serp`, `shopping_campaign`, `promotions`, `conclusion`; `feed_campaign` (or `feed_campaign:DE`) for the feed campaign |
 | `link_prospects` | Sites that should link to you and do not yet | listed by the overview |
+| `indexation` | Google's own answer page by page: in its index or not, and why | listed by the overview |
+| `tracked_positions` | The keywords you follow, week after week | `positions_progress`, `positions_almost_page_one`, `positions_fixes`, `positions_movers`, `positions_rivals`, `positions_cities`, `positions_all` |
+| `site_changes` | The dated log of what changed on each page, with the old value | `changes_actions`, `changes_week`, `changes_earning_pages`, `changes_directives`, `changes_pages`, `changes_history` |
+| `ai_visibility` | The weekly AI question panel: how often the assistant names and cites the site | `ai_visibility_progress`, `ai_visibility_share_of_voice`, `ai_visibility_lost`, `ai_visibility_position`, `ai_visibility_panel` |
+| `ai_cited_sources` | The sites the AI assistants cite on the market, and who to write to | listed by the overview |
+| `content_briefs` | Every content brief, the drafts graded, what the published pages earned | `briefs_next`, `briefs_list`, `briefs_graded`, `briefs_outcomes` |
+| `pages_opportunities` | The pages to write or improve, in order (also `pages_opportunities_improve`, `pages_opportunities_searches`) | listed by the overview |
+| `backlink_reclamation` | Links already earned and wasted: dead pages to redirect, lost links, mentions without a link | `redirect`, `recover`, `ask`, `done` |
+| `competitor_link_prospection`, `competitor_pages_to_build` | Sites that link to your competitors and not to you; the subjects they earn links with | listed by the overview |
+| `discount_codes` | Where to publish a discount code: deal sites and communities | `offers`, `deal_sites`, `communities` |
+| `results` | Each month frozen: the work done, what moved, sales and cost, the letter | `results_letter`, `results_work_done`, `results_moves`, `results_sales_cost`, `results_months` |
+| `google_ads_daily`, `ads_rules` | What the campaigns bought day by day; the changes the rules propose | listed by the overview |
+| `google_analytics` | Measured visits: channels, landing pages, events, countries, devices (read live) | `daily`, `channels`, `landing_pages`, `top_pages`, `key_events`, `countries`, `devices` |
+
+**One row of a list** (`row` required): `content_brief` (the whole brief and its last grade),
+`fight` (one lost search, your page against theirs: why they win, the anatomy of the results
+page, the rewrite brief, the quotable answer).
 
 The catalogue also lists the smaller **split pages** of the large reports (`seo_geo`,
 `competitor_rivals`, `kpi_scores_results`, …); they read the same way.
@@ -110,6 +131,8 @@ The catalogue also lists the smaller **split pages** of the large reports (`seo_
 {"name": "get_report", "arguments": {"website": "example.com", "report": "seo"}}
 {"name": "get_report", "arguments": {"website": "example.com", "report": "competitor", "section": "gaps"}}
 {"name": "get_report", "arguments": {"website": "example.com", "report": "seo", "date": "all"}}
+{"name": "get_report", "arguments": {"website": "example.com", "report": "tracked_positions", "section": "positions_almost_page_one"}}
+{"name": "get_report", "arguments": {"website": "example.com", "report": "backlink_reclamation", "format": "nginx"}}
 ```
 
 Not for: raw rows (`get_website_data`), "am I improving" (`get_progress_summary`).
@@ -122,7 +145,7 @@ that can be done today by copy-paste.
 
 | Argument | |
 |---|---|
-| `report` | Whose plan: `seo` (default), `competitor`, `keyword_strategy`, `google_ads`, `google_ads_account`, `crawler_access`, `url_structure`, `search_audit`, `internal_linking`. |
+| `report` | Whose plan: `seo` (default), `competitor`, `keyword_strategy`, `google_ads`, `google_ads_account`, `crawler_access`, `url_structure`, `search_audit`, `internal_linking`, and the pages `indexation`, `tracked_positions`, `site_changes`, `ai_visibility`, `ai_cited_sources`, `content_briefs`, `results`, `ads_rules`. |
 | `effort` | Only one kind of work: `copy-paste`, `content`, `developer`, `outreach`. |
 | `limit` | Rows per group (default 6). |
 
@@ -138,7 +161,9 @@ cheaper conversions and less waste, so the money figures lead.
 
 | Argument | |
 |---|---|
-| `report` | `seo` (default), `competitor`, `keyword_strategy`, `google_ads`, `google_ads_account`, `market_demand`. |
+| `report` | `seo` (default), `competitor`, `keyword_strategy`, `google_ads`, `google_ads_account`, `market_demand`, `search_audit`, `internal_linking`; `results` (the latest month against the one before); `alerts` (what moved against the site and is still open); `ai_visibility`, `tracked_positions`, `indexation` (that page's progress). |
+| `date` | The later snapshot, `YYYY-MM-DD` (the latest by default). |
+| `compare_with` | The earlier date to compare with: the snapshot on or before it (default: the one just before). |
 | `limit` | Rows per group. |
 
 ### `list_action_plan_status`
@@ -461,22 +486,29 @@ website** (a table with 0 rows is not worth a call).
 | `order_by` | One column, `-` for descending: `'-search_volume'`. |
 | `fields` | Which columns to return. The answer lists every readable column. |
 | `limit` | Default 15, max 100. |
+| `offset` | Rows to skip, for the next page of a long table: the answer's `next_offset` is the value to pass. |
+| `count_by` | One column: how many rows each of its values has (after the filters), instead of the rows. |
+
+A table that keeps every run of an analysis (page opportunities, the competitor-link tables)
+reads the latest run; `filters=['run=<id>']` reads an older one.
 
 | Family | Tables |
 |---|---|
-| pages | `pages`, `page_keywords`, `page_keyword_metrics`, `relevant_pages`, `broken_pages`, `subdomains`, `url_structures`, `crawler_access`, `content_briefs` |
-| keywords | `ranked_keywords`, `keyword_gaps`, `market_demand`, `segment_keyword_inclusions` |
+| pages | `pages`, `page_keywords`, `page_keyword_metrics`, `relevant_pages`, `broken_pages`, `subdomains`, `index_status`, `index_status_history`, `indexation_days`, `url_structures`, `crawler_access`, `page_changes`, `content_briefs`, `content_draft_grades`, `content_brief_outcomes`, `page_opportunities`, `analytics_landing_page_weeks` |
+| keywords | `ranked_keywords`, `ranked_keywords_history`, `keyword_gaps`, `market_demand`, `segment_keyword_inclusions`, `tracked_keywords`, `tracked_positions`, `opportunity_searches`, `search_console_queries`, `search_console_weeks`, `search_console_page_weeks`, `search_console_query_weeks` |
 | offer | `market_segments`, `personas`, `products_services`, `website_profile` |
-| competitors | `competitors`, `serp_competitors`, `competitor_paid_keywords` |
-| links | `internal_links`, `backlinks`, `referring_domains`, `backlink_pages`, `link_prospects` |
-| ai | `ai_questions` |
-| paid | `ad_keywords`, `ad_keyword_geos`, `serp_ads` |
-| progress | `check_marks`, `page_check_marks` |
+| competitors | `competitors`, `serp_competitors`, `competitor_paid_keywords`, `fights` |
+| links | `internal_links`, `backlinks`, `referring_domains`, `referring_domains_history`, `backlink_pages`, `link_prospects`, `reclamation_items`, `finder_link_prospects`, `finder_link_prospect_domains`, `competitor_link_prospects`, `competitor_linked_pages`, `competitor_link_anchors`, `competitor_dead_pages`, `dead_domains`, `wikipedia_dead_links`, `resource_listings`, `discount_code_places` |
+| ai | `ai_questions`, `ai_panel_questions`, `ai_panel_answers` |
+| paid | `ad_keywords`, `ad_keyword_geos`, `serp_ads`, `negative_keywords`, `campaign_projects`, `campaign_project_pages`, `ads_campaign_days`, `ads_rules`, `ads_rule_changes`, `merchant_products` |
+| progress | `check_marks`, `page_check_marks`, `todo`, `alerts`, `alert_rules`, `month_results`, `kpi_weeks`, `analytics_weeks` |
 | collection | `command_runs` (when each collection last ran, and whether it failed), `api_calls`, `url_retrievals` (why a page was not read) |
 
 ```json
 {"name": "get_website_data", "arguments": {"website": "example.com", "table": "referring_domains", "filters": ["spam_score>30"], "order_by": "-rank"}}
 {"name": "get_website_data", "arguments": {"website": "example.com", "table": "pages", "filters": ["contextual_incoming_links_count<2"], "order_by": "-gsc_impressions"}}
+{"name": "get_website_data", "arguments": {"website": "example.com", "table": "index_status", "count_by": "reason_family"}}
+{"name": "get_website_data", "arguments": {"website": "example.com", "table": "ranked_keywords", "limit": 100, "offset": 100}}
 ```
 
 ### `get_data_table`
@@ -537,12 +569,78 @@ SEO/GEO method question; it does not search the customer's website or data.
 
 ---
 
+## Acting on a website
+
+**Account token only.** A website token reads; these two tools are offered to an account
+token, on the websites the account may change (a website you were invited to as a client
+stays read-only). Every action runs what the matching button of the akoore.com page runs:
+same rights, same effects, same price.
+
+### `manage_work_items`
+
+Records **what the user decided** on the website's work lists. Nothing here leaves AkOOre,
+and every change is undone with the opposite action. Asking twice does nothing the second
+time: the answer says it was already so. Call with no `action` for the list.
+
+| `action` | What it does | Arguments |
+|---|---|---|
+| `add_todo` | Puts an action on the to-do list | `description`, `action_type`, `page_url` or `url`, `value_per_month` |
+| `complete_todo`, `cancel_todo`, `reopen_todo` | Done, canceled, back to pending | `id` |
+| `set_todo_priority` | 1 (low) to 5 (high) | `id`, `priority` |
+| `mark_check` | A report's recommendation done, dismissed, or open again | `check` (the key `get_action_plan` or `diagnose_page` gives), `state`, `report` (default `seo`), or `page_url` for a page report's check |
+| `close_alert` | Closes an alert | `id` |
+| `set_reclamation_item` | A link to reclaim: settled, ignored, or the page a dead page redirects to | `id`, `status` (`done`, `todo`, `ignored` + `reason`), `redirect_target` |
+| `set_prospect_status` | Link prospects: where the outreach stands | `id` or `ids`, `status` (`TO_CONTACT`, `CONTACTED`, `REPLIED`, `LINK_WON`, `REFUSED`, `NOT_RELEVANT`, `NEW`), `note` |
+| `set_opportunity_verdict` | A page opportunity: kept in the plan, set aside, done | `id`, `verdict` (`accepted`, `rejected` + `reason`, `done`, `open`) |
+| `track_keyword`, `untrack_keyword` | Follows a search week after week, or stops (its history is kept) | `keyword`, `country`, `device`, `city`, `page_url`, `tag`; `id` or `keyword` |
+| `add_panel_question`, `remove_panel_question`, `restore_panel_question` | The buyer questions asked to the AI assistants every week | `question`; `id` |
+| `add_competitor` | Tracks a competitor by hand | `domain` |
+| `set_page_audit` | One page's deep audit: `on` (priced: previews first, then `dry_run=false`), `off`, `undecided` | `page_url`, `state` |
+| `set_brief_published` | A content brief's page is live (no `url`: back in the queue) | `id`, `url` |
+
+Row ids come from `get_website_data` (the rows of the work tables carry `id`) and
+`get_action_todos`.
+
+**Record a decision the user made; never decide for them.**
+
+```json
+{"name": "manage_work_items", "arguments": {"website": "example.com", "action": "add_todo", "description": "Redirect /old-guide/ to /guide/", "action_type": "fix_technical_seo", "page_url": "https://example.com/guide/"}}
+{"name": "manage_work_items", "arguments": {"website": "example.com", "action": "mark_check", "report": "crawler_access", "check": "gptbot", "state": "done"}}
+{"name": "manage_work_items", "arguments": {"website": "example.com", "action": "track_keyword", "keyword": "oak dining table", "country": "FR"}}
+```
+
+### `run_analysis`
+
+Starts **work AkOOre does for a price**, the work a page starts with a button. Every paid
+action previews first: the first call (`dry_run` true, the default) changes nothing and
+returns what would run and its estimated price; `dry_run=false` starts it.
+
+| `action` | What it starts | Arguments |
+|---|---|---|
+| `new_brief` | A content brief for a subject: title, H1, outline, questions to answer, internal links, word target (about a minute) | `subject`, `search` |
+| `grade_draft` | The grade of a draft against its brief, out of 100, with what is missing. The same text against the same brief is charged once | `brief`, `draft`, `title`, `meta_description` - or `url` for the live page |
+| `read_brief` | **Free.** One brief in full and its last grade | `brief`, `grade` |
+| `refresh_report` | A report page's own Refresh, with the page's own confirmation text | `report` |
+| `pages_opportunities` | A new analysis of the pages to write or improve (an hour or two) | `topic` (optional), `pages_per_month` |
+| `ask_panel_question_now` | One question of the AI panel asked now instead of on Monday | `id` |
+
+The loop for an assistant that writes the page: `new_brief`, then `read_brief`, write,
+`grade_draft`, fix what `missing` lists, `grade_draft` again until the grade says ready.
+
+**Always show the preview and its price to the user, and start only on their explicit yes.**
+
+```json
+{"name": "run_analysis", "arguments": {"website": "example.com", "action": "new_brief", "subject": "How to choose an oak dining table", "search": "oak dining table"}}
+{"name": "run_analysis", "arguments": {"website": "example.com", "action": "grade_draft", "brief": 42, "draft": "<the draft's text>", "dry_run": false}}
+```
+
+---
+
 ## Your websites
 
 ### `manage_websites`
 
-**Account token only.** List, add or remove the websites of the account. The only tool that
-changes anything, and it previews first.
+**Account token only.** List, add or remove the websites of the account. It previews first.
 
 | Argument | |
 |---|---|

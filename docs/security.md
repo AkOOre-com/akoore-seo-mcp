@@ -7,10 +7,17 @@
   argument.
 - An **account token** opens the websites your account can open — your own, and the ones you
   were invited to.
-- A website token is **read-only**. An account token reads too, and can also **add or remove
-  websites** of the account (`manage_websites`): each change is previewed first and applied
-  only on a second call, and removing needs an explicit confirmation. Nothing an assistant
-  does over MCP changes your reports or your Google accounts.
+- A website token is **read-only**. An account token reads too, and can also:
+  - **add or remove websites** of the account (`manage_websites`): each change is previewed
+    first and applied only on a second call, and removing needs an explicit confirmation;
+  - **record your decisions** on a website's work lists (`manage_work_items`): the to-do
+    list, a recommendation marked done, an alert closed, a keyword followed. These stay
+    inside AkOOre and are undone with the opposite action;
+  - **start paid analyses** (`run_analysis`): a content brief, the grade of a draft, a
+    report's Refresh. Each one previews with its estimated price first and starts only on
+    a second call.
+  A website you were invited to as a client stays read-only. Nothing an assistant does
+  over MCP changes your Google accounts.
 
 ## Keep it secret
 
