@@ -71,6 +71,18 @@ competitors and links; your connected Google data (Search Console, Analytics, Go
 and every table AkOOre stores for your website. With an account token it can also list, add
 and remove your websites. The full list: [docs/tools.md](docs/tools.md).
 
+## Skills
+
+AkOOre also sends your assistant its **skills**: about fifty short guides, one per SEO or GEO
+job (diagnose a page, analyse a competitor, decide what to do next...), each telling it which
+tools to call and how to read the answer. An assistant that supports skills over MCP receives
+them with the connection and loads one only when your question needs it. Nothing to install,
+and they stay up to date. In Claude Code (2.1.331 or later) you can also call one yourself:
+`/akoore:prioritize-next-actions`. Details: [docs/faq.md](docs/faq.md#what-are-the-akoore-skills).
+
+For an assistant without skills support, [docs/seo-playbooks.md](docs/seo-playbooks.md) does
+the same job by hand.
+
 ## Build with it
 
 Call AkOOre from your own code through the model APIs:

@@ -25,6 +25,25 @@ A tool appears only when there is something behind it. The Google Ads tools need
 Google Ads account; `google_platform` reports which Google sources are connected and why the
 others are not.
 
+### What are the AkOOre skills?
+
+Short guides the server publishes next to its tools (the MCP Skills extension,
+`io.modelcontextprotocol/skills`): for each SEO or GEO job, which tools to call, in which
+order, and how to read what comes back. They are the guides AkOOre's own assistant works
+from. Your assistant sees their names and descriptions when it connects and reads one only
+when a question needs it.
+
+- **Which assistants?** Those that support skills over MCP. In Claude and Claude Code this is
+  a beta: on by default on the Pro, Max and Ultra plans, and on a Team plan once an admin
+  turns it on. Claude Code needs version 2.1.331 or later. Other assistants keep working
+  with the tools alone.
+- **Which skills do I get?** Only those whose tools your token can call, so a skill about
+  Google Ads appears once a Google Ads account is linked.
+- **Approval.** Your assistant may ask you to allow a skill the first time it loads one, and
+  again when AkOOre updates it.
+- **By hand.** A developer reads them with `skills/list` and `resources/read`
+  (`skill://akoore/<name>/SKILL.md`).
+
 ### Can the assistant change my website or my ads?
 
 Your ads: no — campaign changes are made in the AkBot chat on akoore.com, where each one is
