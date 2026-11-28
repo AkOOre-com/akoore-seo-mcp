@@ -83,6 +83,22 @@ and they stay up to date. In Claude Code (2.1.331 or later) you can also call on
 For an assistant without skills support, [docs/seo-playbooks.md](docs/seo-playbooks.md) does
 the same job by hand.
 
+## Attach a report yourself
+
+Besides the tools your assistant calls on its own, AkOOre publishes addresses you can attach
+to a conversation yourself, in an assistant that supports MCP resources (an @-mention in
+Claude Code, for instance):
+
+| Address | What it holds |
+|---|---|
+| `akoore://example.com/report/seo` | a report's overview |
+| `akoore://example.com/report/seo/visibility` | one section of a report |
+| `akoore://example.com/table/ranked_keywords` | the first rows of a stored table |
+| `akoore://example.com/todo` | your ToDo list |
+
+Your assistant suggests your websites and the report and table names as you type. Each one
+answers exactly as the matching tool does. Details: [docs/faq.md](docs/faq.md#what-are-the-akoore-addresses).
+
 ## Build with it
 
 Call AkOOre from your own code through the model APIs:

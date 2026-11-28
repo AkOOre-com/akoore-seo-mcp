@@ -44,6 +44,26 @@ when a question needs it.
 - **By hand.** A developer reads them with `skills/list` and `resources/read`
   (`skill://akoore/<name>/SKILL.md`).
 
+### What are the `akoore://` addresses?
+
+MCP resource templates: addresses for a website's reports, report sections, stored tables
+and ToDo list, which you attach to a conversation yourself instead of waiting for the
+assistant to call a tool.
+
+- `akoore://{website}/report/{report}` and `akoore://{website}/report/{report}/{section}`
+- `akoore://{website}/table/{table}`
+- `akoore://{website}/todo`
+
+Reading one is the same as calling the matching tool (`get_report`, `get_website_data`,
+`get_action_todos`): same data, same access (a website token reads its own website, an
+account token the websites of the account), and it counts as one assistant request. To
+filter or sort a table, or to read the next rows, ask for the tool instead. The two reports
+that are one row of a list (`fight`, `content_brief`) have no address.
+
+A developer lists them with `resources/templates/list`, reads one with `resources/read`, and
+gets the website, report and table names from `completion/complete`. Whether and how an
+assistant shows them depends on the assistant; all of them keep working with the tools alone.
+
 ### Can the assistant change my website or my ads?
 
 Your ads: no — campaign changes are made in the AkBot chat on akoore.com, where each one is
